@@ -196,6 +196,25 @@ describe("parse", () => {
     assert.strictEqual(callSite.isNative(), false);
   });
 
+  it("async frame without a function name", () => {
+    const err = {};
+    err.stack =
+  'Error: Foo\n' +
+  '    at async file:///app/async jobs/index.mjs:3:1\n' +
+  '    at async run (file:///app/async jobs/run.mjs:7:5)';
+
+    const trace = parse(err);
+
+    assert.strictEqual(trace[0].getFileName(), 'file:///app/async jobs/index.mjs');
+    assert.strictEqual(trace[0].getFunctionName(), null);
+    assert.strictEqual(trace[0].getLineNumber(), 3);
+    assert.strictEqual(trace[0].getColumnNumber(), 1);
+
+    // Named frames keep the "async " prefix in the function name.
+    assert.strictEqual(trace[1].getFileName(), 'file:///app/async jobs/run.mjs');
+    assert.strictEqual(trace[1].getFunctionName(), 'async run');
+  });
+
   it("stack with multiline message", () => {
     const err = {};
     err.stack =
