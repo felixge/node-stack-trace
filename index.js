@@ -62,7 +62,7 @@ export function parse(err) {
         return;
       }
 
-      const lineMatch = line.match(/at (?:(.+?)\s+\()?(?:(.+?):(\d+)(?::(\d+))?|([^)]+))\)?/);
+      const lineMatch = line.match(/at (?:(.+?)\s+\(|async )?(?:(.+?):(\d+)(?::(\d+))?|([^)]+))\)?/);
       if (!lineMatch) {
         return;
       }
